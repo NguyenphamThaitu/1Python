@@ -1,0 +1,15 @@
+ultralytics>=8.0.196
+opencv-python>=4.8.0
+pyttsx3>=2.90
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Cần cho object tracking (model.track / ByteTrack) — đôi khi pip không tự
+# build được "lap" gốc trên Windows, nên cài thẳng "lapx" (bản thay thế đã
+# build sẵn, không cần compiler) để tránh lỗi khi chạy lần đầu.
+lapx>=0.5.2
+
+# Tùy chọn (chỉ cần trên Windows nếu muốn dùng giọng OneCore chất lượng cao
+# qua SAPI). Nếu KHÔNG cài, hệ thống tự động fallback về giọng pyttsx3 thường,
+# vẫn chạy được bình thường — xem voice_alert.py.
+pywin32>=306; sys_platform == "win32"
